@@ -1,0 +1,20 @@
+name: CareLink Bridge
+on:
+  schedule:
+    - cron: '*/15 * * * *'
+  workflow_dispatch:
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Run nightscout-connect
+        timeout-minutes: 2
+        env:
+          CARELINK_USERNAME: ${{ secrets.CARELINK_USERNAME }}
+          CARELINK_PASSWORD: ${{ secrets.CARELINK_PASSWORD }}
+          CARELINK_REGION: ${{ secrets.CARELINK_REGION }}
+          NIGHTSCOUT_URL: ${{ secrets.NIGHTSCOUT_URL }}
+          NIGHTSCOUT_API_SECRET: ${{ secrets.NIGHTSCOUT_API_SECRET }}
+        run: |
+          npx -y nightscout-connect carelink || true
