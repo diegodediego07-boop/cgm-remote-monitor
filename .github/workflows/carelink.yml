@@ -9,12 +9,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Run nightscout-connect
-        timeout-minutes: 2
         env:
-          CARELINK_USERNAME: ${{ secrets.CARELINK_USERNAME }}
-          CARELINK_PASSWORD: ${{ secrets.CARELINK_PASSWORD }}
-          CARELINK_REGION: ${{ secrets.CARELINK_REGION }}
+          CONNECT_SOURCE: carelink
+          CONNECT_CARELINK_USERNAME: ${{ secrets.CARELINK_USERNAME }}
+          CONNECT_CARELINK_PASSWORD: ${{ secrets.CARELINK_PASSWORD }}
+          CONNECT_CARELINK_REGION: ${{ secrets.CARELINK_REGION }}
           NIGHTSCOUT_URL: ${{ secrets.NIGHTSCOUT_URL }}
-          NIGHTSCOUT_API_SECRET: ${{ secrets.NIGHTSCOUT_API_SECRET }}
+          API_SECRET: ${{ secrets.NIGHTSCOUT_API_SECRET }}
+          CONNECT_DEBUG: true
         run: |
-          npx -y nightscout-connect carelink || true
+          timeout 25s npx -y nightscout-connect || true
