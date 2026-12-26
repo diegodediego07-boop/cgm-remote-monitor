@@ -8,14 +8,25 @@ jobs:
   sync:
     runs-on: ubuntu-latest
     steps:
-      - name: Run nightscout-connect
+      - name: Checkout carelink-bridge
+        uses: actions/checkout@v4
+        with:
+          repository: domien-f/carelink-bridge
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install and Run
         env:
-          CONNECT_SOURCE: carelink
-          CONNECT_CARELINK_USERNAME: ${{ secrets.CARELINK_USERNAME }}
-          CONNECT_CARELINK_PASSWORD: ${{ secrets.CARELINK_PASSWORD }}
-          CONNECT_CARELINK_REGION: ${{ secrets.CARELINK_REGION }}
+          CARELINK_USERNAME: ${{ secrets.CARELINK_USERNAME }}
+          CARELINK_PASSWORD: ${{ secrets.CARELINK_PASSWORD }}
+          CARELINK_COUNTRY: es
+          CARELINK_LANG: es
           NIGHTSCOUT_URL: ${{ secrets.NIGHTSCOUT_URL }}
-          API_SECRET: ${{ secrets.NIGHTSCOUT_API_SECRET }}
-          CONNECT_DEBUG: true
+          NIGHTSCOUT_API_SECRET: ${{ secrets.NIGHTSCOUT_API_SECRET }}
         run: |
-          timeout 25s npx -y nightscout-connect || true
+          npm install
+          timeout 25s node index.js || true
+
